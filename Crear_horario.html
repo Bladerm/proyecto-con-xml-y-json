@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Nuevos Horarios - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Administrador</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Controles XML -->
+        <section class="xml-controls">
+            <h3>📄 Gestión de Horarios XML</h3>
+            <button onclick="cargarHorariosDesdeStorage()">📊 Mostrar Horarios Guardados</button>
+            <button onclick="descargarPDF()">📄 Descargar PDF</button>
+            <button onclick="exportarXMLModificado()">💾 Exportar XML (Backup)</button>
+            <button onclick="mostrarEstadisticas()">📈 Ver Estadísticas</button>
+            <button onclick="limpiarTodosLosHorarios()" style="background: #dc3545;">🗑️ Limpiar Todo</button>
+            <div id="statusMessage" class="status-message"></div>
+            <div id="estadisticas" class="estadisticas" style="display: none;"></div>
+        </section>
+
+        <!-- Formulario -->
+        <section class="create-schedule-section">
+            <h2>Crear nuevos horarios</h2>
+            
+            <div class="form-container">
+                <div class="form-row">
+                    <label>Seleccione al docente:</label>
+                    <select id="docente" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione la materia:</label>
+                    <select id="materia" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione la especialidad:</label>
+                    <select id="especialidad" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="Tecnología de la Información">Tecnología de la Información</option>
+                        <option value="Ingeniería de Software">Ingeniería de Software</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el paralelo:</label>
+                    <select id="paralelo" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el curso:</label>
+                    <select id="curso" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="101">101</option>
+                        <option value="102">102</option>
+                        <option value="201">201</option>
+                        <option value="202">202</option>
+                        <option value="301">301</option>
+                        <option value="302">302</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el semestre:</label>
+                    <select id="semestre" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="Primer semestre">Primer semestre</option>
+                        <option value="Segundo semestre">Segundo semestre</option>
+                        <option value="Tercer semestre">Tercer semestre</option>
+                        <option value="Cuarto semestre">Cuarto semestre</option>
+                        <option value="Quinto semestre">Quinto semestre</option>
+                        <option value="Sexto semestre">Sexto semestre</option>
+                        <option value="Septimo semestre">Septimo semestre</option>
+                        <option value="Octavo semestre">Octavo semestre</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione la hora:</label>
+                    <select id="hora" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="08:00-09:00">08:00 - 09:00</option>
+                        <option value="09:00-10:00">09:00 - 10:00</option>
+                        <option value="10:00-11:00">10:00 - 11:00</option>
+                        <option value="11:00-12:00">11:00 - 12:00</option>
+                        <option value="13:00-14:00">13:00 - 14:00</option>
+                        <option value="14:00-15:00">14:00 - 15:00</option>
+                        <option value="15:00-16:00">15:00 - 16:00</option>
+                        <option value="16:00-17:00">16:00 - 17:00</option>
+                        <option value="17:00-18:00">17:00 - 18:00</option>
+                        <option value="18:00-19:00">18:00 - 19:00</option>
+                        <option value="19:00-20:00">19:00 - 20:00</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el día:</label>
+                    <select id="dia" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="lunes">LUNES</option>
+                        <option value="martes">MARTES</option>
+                        <option value="miercoles">MIERCOLES</option>
+                        <option value="jueves">JUEVES</option>
+                        <option value="viernes">VIERNES</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-right">
+                <button class="btn-action" onclick="guardarYVolver()">GUARDAR</button>
+                <button class="btn-action btn-add" onclick="ingresarHorario()">INGRESAR</button>
+            </div>
+        </section>
+
+        <!-- Tabla de Horario -->
+        <section class="calendar-section">
+            <div class="calendar-container">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>HORA</th>
+                            <th>LUNES</th>
+                            <th>MARTES</th>
+                            <th>MIERCOLES</th>
+                            <th>JUEVES</th>
+                            <th>VIERNES</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody">
+                        <tr>
+                            <td class="time-cell">08:00 - 09:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="08:00-09:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 10:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="09:00-10:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">10:00 - 11:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="10:00-11:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">11:00 - 12:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="11:00-12:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 14:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="13:00-14:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">14:00 - 15:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="14:00-15:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:00 - 16:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="15:00-16:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">16:00 - 17:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="16:00-17:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">17:00 - 18:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="17:00-18:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">18:00 - 19:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="18:00-19:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">19:00 - 20:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="19:00-20:00"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cargar el manejador de XML primero -->
+    <script src="manejador_xml.js"></script>
+    
+    <script>
+        // INICIALIZACIÓN
+        window.onload = function() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'admin') {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+            
+            // Inicializar sistema XML SIN cargar horarios automáticamente
+            xmlManager.inicializar();
+            cargarDocentesEnSelect();
+            cargarMateriasEnSelect();
+            // NO llamar a cargarHorariosDesdeStorage() aquí
+            mostrarEstado('✅ Sistema iniciado. Use el botón "Mostrar Horarios Guardados" para ver horarios', 'info');
+        };
+        
+        // CARGAR SELECTORES
+        function cargarDocentesEnSelect() {
+            const docentes = xmlManager.obtenerDocentes();
+            const select = document.getElementById('docente');
+            select.innerHTML = '<option value="">-- Seleccione --</option>';
+            
+            docentes.forEach(docente => {
+                const option = document.createElement('option');
+                option.value = docente.id;
+                option.textContent = docente.nombre;
+                option.dataset.nombre = docente.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        function cargarMateriasEnSelect() {
+            const materias = xmlManager.obtenerMaterias();
+            const select = document.getElementById('materia');
+            select.innerHTML = '<option value="">-- Seleccione --</option>';
+            
+            materias.forEach(materia => {
+                const option = document.createElement('option');
+                option.value = materia.id;
+                option.textContent = `${materia.nombre} (${materia.codigo})`;
+                option.dataset.nombre = materia.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        // FUNCIONES DE HORARIOS
+        function cargarHorariosDesdeStorage() {
+            const total = xmlManager.cargarHorariosEnTabla();
+            mostrarEstado(`📊 ${total} horarios cargados`, 'success');
+        }
+
+        function ingresarHorario() {
+            const docenteSelect = document.getElementById('docente');
+            const materiaSelect = document.getElementById('materia');
+            
+            const docenteId = docenteSelect.value;
+            const materiaId = materiaSelect.value;
+            const docenteNombre = docenteSelect.selectedOptions[0]?.dataset.nombre || docenteSelect.selectedOptions[0]?.text;
+            const materiaNombre = materiaSelect.selectedOptions[0]?.dataset.nombre || materiaSelect.selectedOptions[0]?.text;
+            
+            const especialidad = document.getElementById('especialidad').value;
+            const curso = document.getElementById('curso').value;
+            const paralelo = document.getElementById('paralelo').value;
+            const semestre = document.getElementById('semestre').value;
+            const hora = document.getElementById('hora').value;
+            const dia = document.getElementById('dia').value;
+
+            // Validaciones
+            if (!docenteId || docenteId === '' || docenteNombre === '-- Seleccione --') {
+                mostrarEstado('⚠️ Por favor seleccione un docente', 'error');
+                return;
+            }
+            if (!materiaId || materiaId === '' || materiaNombre === '-- Seleccione --') {
+                mostrarEstado('⚠️ Por favor seleccione una materia', 'error');
+                return;
+            }
+            if (!hora || hora === '') {
+                mostrarEstado('⚠️ Por favor seleccione una hora', 'error');
+                return;
+            }
+            if (!dia || dia === '') {
+                mostrarEstado('⚠️ Por favor seleccione un día', 'error');
+                return;
+            }
+
+            const celda = document.querySelector(`td[data-dia="${dia}"][data-hora="${hora}"]`);
+            
+            if (celda && celda.classList.contains('class-cell')) {
+                mostrarEstado('⚠️ Ya existe un horario en esta celda. Elimínelo primero.', 'error');
+                return;
+            }
+            
+            if (celda) {
+                celda.className = 'class-cell';
+                celda.innerHTML = `
+                    <small>
+                        ${docenteNombre}<br>
+                        ${materiaNombre}<br>
+                        ${especialidad}<br>
+                        ${semestre} "${paralelo}"<br>
+                        ${curso}
+                    </small>
+                `;
+                
+                // Evento de eliminación
+                celda.onclick = function() {
+                    if (confirm('¿Desea eliminar esta clase del horario?')) {
+                        xmlManager.eliminarHorario(dia, hora);
+                        celda.className = 'empty-cell';
+                        celda.innerHTML = '';
+                        celda.onclick = null;
+                        mostrarEstado('🗑️ Horario eliminado', 'success');
+                    }
+                };
+
+                // Guardar en el sistema XML
+                const [horaInicio, horaFin] = hora.split('-');
+                const datosClase = {
+                    docenteId: docenteId,
+                    docenteNombre: docenteNombre,
+                    materiaId: materiaId,
+                    materiaNombre: materiaNombre,
+                    especialidad: especialidad || 'Sin especificar',
+                    semestre: semestre || 'Sin especificar',
+                    paralelo: paralelo || '-',
+                    curso: curso || 'Sin asignar',
+                    dia: dia,
+                    horaInicio: horaInicio,
+                    horaFin: horaFin,
+                    franjaHoraria: hora
+                };
+                
+                const nuevoId = xmlManager.agregarHorario(datosClase);
+                mostrarEstado(`✅ Horario ${nuevoId} ingresado correctamente`, 'success');
+                
+                // Limpiar formulario
+                limpiarFormulario();
+            }
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('docente').value = '';
+            document.getElementById('materia').value = '';
+            document.getElementById('especialidad').value = '';
+            document.getElementById('paralelo').value = '';
+            document.getElementById('curso').value = '';
+            document.getElementById('semestre').value = '';
+            document.getElementById('hora').value = '';
+            document.getElementById('dia').value = '';
+        }
+
+        // EXPORTAR Y ESTADÍSTICAS
+        function exportarXMLModificado() {
+            xmlManager.descargarXML();
+            mostrarEstado('💾 XML descargado exitosamente', 'success');
+        }
+
+        function mostrarEstadisticas() {
+            const stats = xmlManager.obtenerEstadisticas();
+            const divStats = document.getElementById('estadisticas');
+            
+            divStats.innerHTML = `
+                <h4>📊 Estadísticas del Sistema</h4>
+                <p><strong>Total de Horarios:</strong> ${stats.totalHorarios}</p>
+                <p><strong>Docentes registrados:</strong> ${stats.totalDocentes}</p>
+                <p><strong>Materias disponibles:</strong> ${stats.totalMaterias}</p>
+                <hr>
+                <h5>Horarios por día:</h5>
+                <p>Lunes: ${stats.horariosPorDia.lunes}</p>
+                <p>Martes: ${stats.horariosPorDia.martes}</p>
+                <p>Miércoles: ${stats.horariosPorDia.miercoles}</p>
+                <p>Jueves: ${stats.horariosPorDia.jueves}</p>
+                <p>Viernes: ${stats.horariosPorDia.viernes}</p>
+            `;
+            
+            divStats.style.display = 'block';
+            mostrarEstado('📈 Estadísticas actualizadas', 'info');
+        }
+
+        function limpiarTodosLosHorarios() {
+            if (xmlManager.limpiarTodosLosHorarios()) {
+                cargarHorariosDesdeStorage();
+                mostrarEstado('🗑️ Todos los horarios han sido eliminados', 'success');
+            }
+        }
+
+        // UTILIDADES
+        function mostrarEstado(mensaje, tipo) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = mensaje;
+            statusDiv.className = `status-message status-${tipo}`;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        function descargarPDF() {
+            window.print();
+            mostrarEstado('📄 Abriendo vista de impresión/PDF', 'info');
+        }
+
+        function guardarYVolver() {
+            // SOLO limpiar visualmente la tabla (los datos quedan guardados en localStorage)
+            const celdas = document.querySelectorAll('.class-cell');
+            celdas.forEach(celda => {
+                celda.className = 'empty-cell';
+                celda.innerHTML = '';
+                celda.onclick = null;
+            });
+            
+            mostrarEstado('✅ Horarios guardados correctamente', 'success');
+            
+            // Regresar a la interfaz del admin después de 1 segundo
+            setTimeout(() => {
+                window.location.href = 'Interfazadmin.html';
+            }, 1000);
+        }
+
+        function eliminarSeleccion() {
+            mostrarEstado('ℹ️ Haga clic sobre un horario en la tabla para eliminarlo', 'info');
+        }
+
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        function toggleMenu() {
+            alert('Menú lateral (implementar según necesites)');
+        }
+
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

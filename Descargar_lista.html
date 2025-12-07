@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargar Lista - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Docente</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="report-section">
+            <h2>Descargar lista</h2>
+            
+            <div class="report-form">
+                <!-- Sección de selección de formato -->
+                <div class="format-section">
+                    <h3>Seleccione el tipo de documento:</h3>
+                     <!-- Selector desplegable para elegir el formato -->
+                    <select class="form-input" id="tipoDocumento">
+                        <option value="">-- Seleccione una opción --</option>
+
+                         <!-- Descara con la opcion de PDF -->
+                        <option value="pdf">PDF</option>
+                        <!-- Descara con la opcion de Excel -->
+                        <option value="excel">Excel</option>
+                    </select>
+                </div>
+
+                <!-- Botones de descargar y cancelar -->
+                <div class="button-group">
+                    <button class="btn-primary" onclick="descargar()">Descargar</button>
+                    <button class="btn-secondary" onclick="cancelar()">Cancelar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Verificar si el usuario está logueado
+        window.onload = function() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            // Si esta logeado lo manda su interfaz caso contrario lo manda al login nuevamente
+            if (!usuarioActual || usuarioActual.tipo !== 'docente') {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+        };
+
+        // funcion de cerrar sesion 
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        // Alterna el menu del perfil (muestra y oculta el menu)
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        // Cierra el menu al hacer click afuera
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        //funcion para descargar la lista de los estudiantes
+        function descargar() {
+            // Obtiene el tipo de docuemnto seleccionado 
+            const tipoDocumento = document.getElementById('tipoDocumento').value;
+            
+            // Si no elije el docuemnto le manda un mensaje de error 
+            if (tipoDocumento === '') {
+                alert('Por favor, seleccione un tipo de documento');
+                return;
+            }
+
+            // Mostrar mensaje de éxito, por los momentos solo muestra eso
+            alert('Lista descargada exitosamente');
+            
+            // Regresar a la información de materia
+            window.location.href = 'Info_materias_docen.html';
+        }
+
+        function cancelar() {
+            const confirmar = confirm('¿Seguro que desea cancelar?');
+            
+            if (confirmar) {
+                // Regresar a la información de materia
+                window.location.href = 'Info_materias_docen.html';
+            }
+        }
+    </script>
+</body>
+</html>

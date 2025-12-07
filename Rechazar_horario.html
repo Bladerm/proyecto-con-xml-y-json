@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rechazar Horario - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Docente</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="report-section">
+            <h2>Rechazar horario</h2>
+            
+            <!-- Formulario para indicar el rachazo del horario -->
+            <div class="report-form">
+                <div class="filter-section">
+                    <h3>Escriba el motivo del rechazo</h3>
+                    <!-- Campo de texto multilínea para explicar el rechazo -->
+                    <textarea 
+                        class="problema-textarea" 
+                        id="motivoRechazo" 
+                        placeholder="Escriba el motivo por el cual rechaza el horario..."
+                    ></textarea>
+                </div>
+
+                <!-- Botones de: cancelar que solo lo devuelve a la interfaz y de rechazo que manda su solicitud del rechazo -->
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="cancelar()">Cancelar</button>
+                    <button class="btn-primary" onclick="enviarRechazo()">Rechazar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Verificar si el usuario está logueado
+        window.onload = function() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'docente') {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+        };
+
+        // Cerrar sesion 
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        // Alternar menu
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        //Cerrar menu al hacer click
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        // Función para validar el motivo del rechazo con expresiones regulares
+        function validarTextoRechazo(texto) {
+            // Validar longitud mínima (al menos 15 caracteres)
+            const regexLongitudMin = /^.{15,}$/;
+            if (!regexLongitudMin.test(texto)) {
+                alert('El motivo del rechazo debe tener al menos 15 caracteres');
+                return false;
+            }
+            
+            // Validar longitud máxima (máximo 500 caracteres)
+            if (texto.length > 500) {
+                alert('El motivo no puede exceder los 500 caracteres');
+                return false;
+            }
+            
+            // Validar que contenga al menos algunas letras
+            const regexLetras = /[a-záéíóúñA-ZÁÉÍÓÚÑ]/;
+            if (!regexLetras.test(texto)) {
+                alert('El motivo debe contener texto válido con letras');
+                return false;
+            }
+            
+            // Validar que no contenga solo espacios en blanco
+            const regexSoloEspacios = /^\s*$/;
+            if (regexSoloEspacios.test(texto)) {
+                alert('El motivo no puede estar vacío o contener solo espacios');
+                return false;
+            }
+            
+            return true;
+        }
+        // Función para enviar el rechazo
+        function enviarRechazo() {
+            const motivoTexto = document.getElementById('motivoRechazo').value.trim();
+            
+            if (motivoTexto === '') {
+                alert('Por favor, escriba el motivo del rechazo antes de enviar');
+                return;
+            }
+
+            if (!validarTextoRechazo(motivoTexto)) {
+            return;
+            }
+            
+            alert('Solicitud de rechazo enviado');
+            window.location.href = 'Interfazdocent.html';
+        }
+
+        // Función para cancelar
+        function cancelar() {
+            window.location.href = 'Interfazdocent.html';
+        }
+    </script>
+</body>
+</html>

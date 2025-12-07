@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Docente - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Docente</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sección de Calendario/Horario -->
+        <section class="calendar-section">
+            <h2>Calendario</h2>
+            <div class="calendar-container">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>HORA</th>
+                            <th>LUNES</th>
+                            <th>MARTES</th>
+                            <th>MIERCOLES</th>
+                            <th>JUEVES</th>
+                            <th>VIERNES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">08:00 - 09:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Gestion de proyecto', 'TI Quinto Semestre A', 'Aula 305', 'Lunes 08:00-09:00')">
+                                <strong>Gestion de proyecto</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 305</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre A', 'Aula 102', 'Martes 08:00-09:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 102</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('MINERIA DE DATO', 'TI Quinto Semestre A', 'Aula 301', 'Miércoles 08:00-09:00')">
+                                <strong>MINERIA DE DATO</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 301</small>
+                            </td>
+                            <td class="empty-cell"></td>
+                            <td class="class-cell" onclick="mostrarInfoClase('MINERIA DE DATO', 'TI Quinto Semestre A', 'Aula 301', 'Viernes 08:00-09:00')">
+                                <strong>MINERIA DE DATO</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 301</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 10:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Gestion de proyecto', 'TI Quinto Semestre A', 'Aula 305', 'Lunes 09:00-10:00')">
+                                <strong>Gestion de proyecto</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 305</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre A', 'Aula 102', 'Martes 09:00-10:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 102</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('MINERIA DE DATO', 'TI Quinto Semestre A', 'Aula 301', 'Miércoles 09:00-10:00')">
+                                <strong>MINERIA DE DATO</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 301</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Primer Semestre A', 'Aula 103', 'Jueves 09:00-10:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('MINERIA DE DATO', 'TI Quinto Semestre A', 'Aula 301', 'Viernes 09:00-10:00')">
+                                <strong>MINERIA DE DATO</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 301</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">10:00 - 11:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Fisica', 'TI Primer Semestre A', 'Aula 208', 'Lunes 10:00-11:00')">
+                                <strong>Fisica</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 208</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Gestion de proyecto', 'TI Quinto Semestre A', 'Aula 305', 'Martes 10:00-11:00')">
+                                <strong>Gestion de proyecto</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 305</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre A', 'Aula 102', 'Miércoles 10:00-11:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 102</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Fisica', 'TI Primer Semestre A', 'Aula 208', 'Jueves 10:00-11:00')">
+                                <strong>Fisica</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 208</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Primer Semestre A', 'Aula 103', 'Viernes 10:00-11:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 103</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">11:00 - 12:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Fisica', 'TI Primer Semestre A', 'Aula 208', 'Lunes 11:00-12:00')">
+                                <strong>Fisica</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 208</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Gestion de proyecto', 'TI Quinto Semestre A', 'Aula 305', 'Martes 11:00-12:00')">
+                                <strong>Gestion de proyecto</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 305</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre A', 'Aula 102', 'Miércoles 11:00-12:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "A"<br>Aula 102</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Fisica', 'TI Primer Semestre A', 'Aula 208', 'Jueves 11:00-12:00')">
+                                <strong>Fisica</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 208</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Primer Semestre A', 'Aula 103', 'Viernes 11:00-12:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Primer Semestre "A"<br>Aula 103</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">12:00 - 13:00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 14:00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">14:00 - 15:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Tercer Semestre B', 'Aula 103', 'Lunes 14:00-15:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Tercer Semestre "B"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('POO', 'TI Tercer Semestre B', 'Aula 103', 'Martes 14:00-15:00')">
+                                <strong>POO</strong><br>
+                                <small>TI Tercer Semestre "B"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('POO', 'TI Tercer Semestre B', 'Aula 103', 'Miércoles 14:00-15:00')">
+                                <strong>POO</strong><br>
+                                <small>TI Tercer Semestre "B"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('MINERIA DE DATO', 'TI Quinto Semestre B', 'Aula 301', 'Jueves 14:00-15:00')">
+                                <strong>MINERIA DE DATO</strong><br>
+                                <small>TI Quinto Semestre "B"<br>Aula 301</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Primer Semestre B', 'Aula 103', 'Viernes 14:00-15:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Primer Semestre "B"<br>Aula 103</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:00 - 16:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Tercer Semestre B', 'Aula 103', 'Lunes 15:00-16:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Tercer Semestre "B"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('POO', 'TI Tercer Semestre B', 'Aula 103', 'Martes 15:00-16:00')">
+                                <strong>POO</strong><br>
+                                <small>TI Tercer Semestre "B"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('POO', 'TI Tercer Semestre B', 'Aula 103', 'Miércoles 15:00-16:00')">
+                                <strong>POO</strong><br>
+                                <small>TI Tercer Semestre "B"<br>Aula 103</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('MINERIA DE DATO', 'TI Quinto Semestre B', 'Aula 301', 'Jueves 15:00-16:00')">
+                                <strong>MINERIA DE DATO</strong><br>
+                                <small>TI Quinto Semestre "B"<br>Aula 301</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Algebra', 'TI Primer Semestre B', 'Aula 103', 'Viernes 15:00-16:00')">
+                                <strong>Algebra</strong><br>
+                                <small>TI Primer Semestre "B"<br>Aula 103</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">16:00 - 17:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Base de dato', 'TI Cuarto Semestre B', 'Aula 203', 'Lunes 16:00-17:00')">
+                                <strong>Base de dato</strong><br>
+                                <small>TI Cuarto Semestre "B"<br>Aula 203</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Base de dato', 'TI Cuarto Semestre B', 'Aula 203', 'Martes 16:00-17:00')">
+                                <strong>Base de dato</strong><br>
+                                <small>TI Cuarto Semestre "B"<br>Aula 203</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre B', 'Aula 102', 'Miércoles 16:00-17:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "B"<br>Aula 102</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Base de dato', 'TI Cuarto Semestre B', 'Aula 203', 'Jueves 16:00-17:00')">
+                                <strong>Base de dato</strong><br>
+                                <small>TI Cuarto Semestre "B"<br>Aula 203</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre B', 'Aula 102', 'Viernes 16:00-17:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "B"<br>Aula 102</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">17:00 - 18:00</td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Base de dato', 'TI Cuarto Semestre B', 'Aula 203', 'Lunes 17:00-18:00')">
+                                <strong>Base de dato</strong><br>
+                                <small>TI Cuarto Semestre "B"<br>Aula 203</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Base de dato', 'TI Cuarto Semestre B', 'Aula 203', 'Martes 17:00-18:00')">
+                                <strong>Base de dato</strong><br>
+                                <small>TI Cuarto Semestre "B"<br>Aula 203</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre B', 'Aula 102', 'Miércoles 17:00-18:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "B"<br>Aula 102</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('Base de dato', 'TI Cuarto Semestre B', 'Aula 203', 'Jueves 17:00-18:00')">
+                                <strong>Base de dato</strong><br>
+                                <small>TI Cuarto Semestre "B"<br>Aula 203</small>
+                            </td>
+                            <td class="class-cell" onclick="mostrarInfoClase('REDES DE COMPUTADORA', 'TI Quinto Semestre B', 'Aula 102', 'Viernes 17:00-18:00')">
+                                <strong>REDES DE COMPUTADORA</strong><br>
+                                <small>TI Quinto Semestre "B"<br>Aula 102</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">18:00 - 19:00</td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                            <td class="empty-cell"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección de Acciones con los Botones -->
+        <section class="schedule-actions-section">
+            <h2>Aceptacion o actualizacion de horario</h2>
+            <div class="schedule-actions-container">
+                <button class="schedule-action-btn" onclick="aceptarHorario()">
+                    Aceptar horario
+                </button>
+
+                <button class="schedule-action-btn" onclick="rechazarHorario()">
+                    Rechazar horario
+                </button>
+                
+                <button class="schedule-action-btn" onclick="actualizarHorario()">
+                    Actualizar horario
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Verificar si el usuario está logueado
+        window.onload = function() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'docente') {
+                // Si no hay usuario o no es docente, redirigir al login
+                window.location.href = 'login.html';
+            } else {
+                // Mostrar el email del usuario
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+        };
+
+        // Función para cerrar sesión
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        // Toggle menú laterañ
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        // Cerrar menú de perfil al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        // Función para mostrar información de la clase
+        function mostrarInfoClase(materia, curso, aula, horario) {
+            // Guardar info de la materia en localStorage
+            localStorage.setItem('materiaDocenteActual', JSON.stringify({
+                nombre: materia,
+                curso: curso,
+                aula: aula,
+                horario: horario
+            }));
+    
+            // Redirigir a la página de info
+            window.location.href = 'Info_materias_docen.html';
+        }
+
+        // Funciones para los botones de acción
+        function aceptarHorario() {
+            window.location.href = 'Confirmar_horario.html';
+            
+        }
+
+        function rechazarHorario() {
+            window.location.href = 'Rechazar_horario.html';
+            
+        }
+
+        function actualizarHorario() {
+            window.location.href = 'Actualizar_horario.html';
+        }
+    </script>
+</body>
+</html>

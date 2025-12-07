@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Login</title>
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+<body>
+    <!-- Formulario de Login -->
+    <div class="container" id="loginForm">
+        <div class="user-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <!-- Path define la forma del icono de usuario -->
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+        </div>
+        
+        <h2>Iniciar Sesión</h2>
+        <!-- Contenedor para mostrar mensajes de error -->
+        <div class="error-message" id="errorMessage"></div>
+        
+        <form id="loginFormElement">
+            <!-- Campo de entrada para el correo electrónico -->
+            <div class="form-group">
+                <label for="email">Ingrese su correo:</label>
+                <input type="email" id="email" name="email" required placeholder="ejemplo@dominio.com">
+            </div>
+            
+            <div class="form-group">
+                <!-- Campo de entrada para la contraseña -->
+                <label for="password">Ingrese su contraseña:</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            
+            <!-- Enlace para recuperación de contraseña -->
+            <div class="forgot-link">
+                <a href="#" onclick="alert('Funcionalidad de recuperación pendiente'); return false;">Olvidó su correo o contraseña</a>
+            </div>
+            
+            <button type="submit">Ingresar</button>
+        </form>
+    </div>
+
+    <script>
+        // Base de datos de usuarios (simulada en JavaScript)
+        // Array que contiene los usuarios del sistema
+        // En un sistema real, esto estaría en una base de datos en el servidor
+        const usuarios = [
+            { email: 'admin@sistema.com', password: 'admin123', tipo: 'admin' },
+            { email: 'docente@sistema.com', password: 'docente123', tipo: 'docente' },
+            { email: 'estudiante@sistema.com', password: 'estudiante123', tipo: 'estudiante' }
+        ];
+
+        // Manejar el envío del formulario
+        // Agregar un event listener al formulario para capturar el evento submit
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener los valores ingresados por el usuario
+            const email = document.getElementById('email').value.trim(); //La parte de trim borra los espacios en blanco que puedan ver
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Verificar que ambos campos tengan contenido
+            if (!email || !password) {
+                mostrarError('Por favor, complete todos los campos');
+                return; // Detener la ejecución si hay campos vacíos 
+            }
+            
+            // Validar formato de email
+            if (!validarEmail(email)) {
+                mostrarError('Por favor, ingrese un correo electrónico válido');
+                return;
+            }
+            
+            // Buscar en el array de usuarios si existe un usuario con el email y password ingresados
+            // .find() recorre el array y retorna el primer elemento que cumpla la condición
+            const usuario = usuarios.find(u => u.email === email && u.password === password);
+            
+            if (usuario) {
+                // Login exitoso - Guardar datos del usuario en localStorage
+                // localStorage permite almacenar datos en el navegador que persisten entre sesiones
+                // JSON.stringify() convierte el objeto JavaScript a texto JSON
+                localStorage.setItem('usuarioActual', JSON.stringify(usuario));
+                
+                // Redirigir según el tipo de usuario
+                if (usuario.tipo === 'admin') {
+                    window.location.href = 'interfazadmin.html';
+                } else if (usuario.tipo === 'docente') {
+                    window.location.href = 'Interfazdocent.html';
+                } else if (usuario.tipo === 'estudiante') {
+                    window.location.href = 'Interfazestudi.html';
+                }
+            } else {
+                // Credenciales incorrectas
+                mostrarError('Correo o contraseña incorrectos');
+            }
+        });
+
+        // Función para validar formato de email
+        function validarEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        // Función para mostrar mensajes de error
+        function mostrarError(mensaje) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = mensaje;
+            errorMessage.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

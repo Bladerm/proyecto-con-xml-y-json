@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información de Materia - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Docente</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Información de la Materia -->
+        <section class="subject-info-section">
+            <!-- El contenido se carga dinámicamente -->
+        </section>
+    </main>
+
+    <script>
+        // VARIABLE GLOBAL PARA ALMACENAR LOS DATOS 
+        // Se inicializa vacía y se llena cuando se carga el archivo JSON
+        let materiasDocenteData = {};
+
+        /**
+         * Función asíncrona que lee el archivo JSON externo
+         * fetch() hace una petición HTTP para obtener el archivo
+         */
+        async function cargarDatosJSON() {
+            try {
+                // PASO 1: HACER PETICIÓN AL ARCHIVO JSON
+                // fetch() solicita el archivo materias-docente.json
+                // await espera a que la petición se complete
+                const response = await fetch('info_materia_docen.json');
+                
+                // PASO 2: CONVERTIR LA RESPUESTA A OBJETO JS
+                // .json() convierte el texto JSON a un objeto JavaScript
+                const data = await response.json();
+                
+                // PASO 3: GUARDAR LOS DATOS EN LA VARIABLE GLOBAL
+                // Extraer solo el objeto 'materias' del JSON
+                materiasDocenteData = data.materias;
+                
+                console.log('Datos cargados exitosamente:', materiasDocenteData);
+                
+            } catch (error) {
+
+                // Si hay algún error al cargar el archivo, mostrarlo en consola
+                console.error('Error al cargar los datos:', error);
+                alert('Error al cargar la información de las materias');
+            }
+        }
+
+       
+        // FUNCIÓN QUE SE EJECUTA AL CARGAR LA PÁGINA
+        /**
+         * async permite usar await dentro de la función
+         * Se ejecuta automáticamente cuando la página termina de cargar
+         */
+        window.onload = async function() {
+            // PASO 1: CARGAR LOS DATOS DEL JSON
+            // await espera a que los datos se carguen antes de continuar
+            await cargarDatosJSON();
+            
+            // PASO 2: VERIFICAR AUTENTICACIÓN
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'docente') {
+                window.location.href = 'login.html';
+                return; // Detener ejecución si no está autenticado
+            } else {
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+
+            // PASO 3: CARGAR INFORMACIÓN DE LA MATERIA
+            const materiaActual = JSON.parse(localStorage.getItem('materiaDocenteActual'));
+            
+            if (materiaActual && materiasDocenteData[materiaActual.nombre]) {
+                cargarInfoMateria(materiaActual.nombre);
+            } else {
+                document.querySelector('.subject-info-section').innerHTML = `
+                    <h2 class="subject-title">No se encontró información de la materia</h2>
+                    <button class="btn-calendar" onclick="volverCalendario()">Volver al calendario</button>
+                `;
+            }
+        };
+
+        // FUNCIÓN PARA CARGAR INFO DE UNA MATERIA
+        /**
+         * Genera el HTML dinámicamente con los datos de la materia
+         */
+        function cargarInfoMateria(nombreMateria) {
+            // Buscar la materia en los datos cargados
+            const materia = materiasDocenteData[nombreMateria];
+            
+            // Si no existe la materia, salir de la función
+            if (!materia) return;
+
+            // GENERAR HTML DE ESTUDIANTES
+            // .map() recorre el array de estudiantes y genera HTML para cada uno
+            // .join('') une todos los elementos en un solo string
+            let estudiantesHTML = materia.estudiantes.map(est => `
+                <div class="professor-card" style="margin-bottom: 10px;">
+                    <p class="professor-name">${est.nombre}</p>
+                    <div class="professor-contacts">
+                        <a href="mailto:${est.email}" class="contact-link">${est.email}</a>
+                    </div>
+                </div>
+            `).join('');
+
+            // INSERTAR TODO EL HTML EN LA PÁGINA
+            document.querySelector('.subject-info-section').innerHTML = `
+                <h2 class="subject-title">${materia.nombre}</h2>
+                
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label">Aulas:</span>
+                        <span class="info-value">${materia.aulas}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Alumnos:</span>
+                        <span class="info-value">${materia.alumnos}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Semestre:</span>
+                        <span class="info-value">${materia.semestre}</span>
+                    </div>
+
+                    <div class="info-row" style="border-bottom: none;">
+                        <button class="btn-calendar" onclick="volverCalendario()">Ver calendario</button>
+                        <button class="btn-calendar" onclick="descargarLista()" style="background: #d0d0d0;">Descargar lista</button>
+                        <button class="btn-calendar" onclick="informarProblema()" style="background: #e74c3c; color: white;">Informar problema</button>
+                    </div>
+                </div>
+
+                <!-- Sección de Estudiantes -->
+                <div class="professor-section">
+                    <div class="professor-header">
+                        <h3>Estudiantes</h3>
+                        <span class="total-badge">${materia.estudiantes.length}<br>Total</span>
+                    </div>
+                    ${estudiantesHTML}
+                </div>
+            `;
+        }
+        
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        function volverCalendario() {
+            window.location.href = 'Interfazdocent.html';
+        }
+
+        function descargarLista() {
+            window.location.href = 'Descargar_lista.html';
+        }
+
+        function informarProblema() {
+            window.location.href = 'Informar_problema.html';
+        }
+    </script>
+</body>
+</html>

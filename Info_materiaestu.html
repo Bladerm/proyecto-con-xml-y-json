@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información de Materia - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Estudiante</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Información de la Materia -->
+        <section class="subject-info-section">
+         <!-- El contenido se carga dinámicamente -->
+        </section>
+    </main>
+
+    <script>
+    // Variable global para almacenar los datos de las materias
+    let materiasData = null;
+
+    // Cargar el archivo JSON al iniciar
+    window.onload = async function() {
+        // Recuperar los datos del usuario actual desde localStorage
+        const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+        
+        if (!usuarioActual || usuarioActual.tipo !== 'estudiante') {
+            window.location.href = 'login.html';
+            return;
+        } else {
+            document.getElementById('userEmail').textContent = usuarioActual.email;
+        }
+
+        // Cargar los datos del archivo JSON
+        try {
+            const response = await fetch('info_materiaestu.json');
+            materiasData = await response.json();
+            
+            // Obtener la materia guardada
+            const materiaActual = JSON.parse(localStorage.getItem('materiaActual'));
+            
+            // Verificar si existe una materia guardada y si está en la base de datos
+            if (materiaActual && materiasData.materias[materiaActual.nombre]) {
+                cargarInfoMateria(materiaActual.nombre);
+            } else {
+                // Si no hay materia, mostrar mensaje
+                document.querySelector('.subject-info-section').innerHTML = `
+                    <h2 class="subject-title">No se encontró información de la materia</h2>
+                    <button class="btn-calendar" onclick="volverCalendario()">Volver al calendario</button>
+                `;
+            }
+        } catch (error) {
+            console.error('Error al cargar el archivo JSON:', error);
+            document.querySelector('.subject-info-section').innerHTML = `
+                <h2 class="subject-title">Error al cargar los datos</h2>
+                <p>No se pudo cargar la información de las materias.</p>
+                <button class="btn-calendar" onclick="volverCalendario()">Volver al calendario</button>
+            `;
+        }
+    };
+
+    // Verificar si existe una materia guardada y si está en la base de datos
+    function cargarInfoMateria(nombreMateria) {
+        const materia = materiasData.materias[nombreMateria];
+        
+        // Si no existe la materia, salir de la función
+        if (!materia) return;
+
+        // Construccion de HTML de profesores
+        // Usa map para iterar sobre cada profesor y generar su tarjeta
+        let profesoresHTML = materia.profesores.map(prof => `
+            <div class="professor-card">
+                <p class="professor-name">${prof.nombre}</p>
+                <div class="professor-contacts">
+                    ${prof.emails.map((email, index) => `
+                        <a href="mailto:${email}" class="contact-link">${email}</a>
+                        ${index < prof.emails.length - 1 ? '<span class="separator">;</span>' : ''}
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+
+        // Actualizar el contenido de la página
+        document.querySelector('.subject-info-section').innerHTML = `
+
+            
+            <h2 class="subject-title">${materia.nombre}</h2>  <!-- muestra el nombre completo de la materia -->
+            
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">Aulas:</span>
+                    <span class="info-value">${materia.aulas}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Horario:</span>
+                    <span class="info-value">${materia.horario}</span>
+                    <button class="btn-calendar" onclick="volverCalendario()">Ver calendario</button>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Alumnos:</span>
+                    <span class="info-value">${materia.alumnos}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Semestre:</span>
+                    <span class="info-value">${materia.semestre}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Paralelo:</span>
+                    <span class="info-value">${materia.paralelo}</span>
+                </div>
+            </div>
+
+            <!-- Profesor a cargo -->
+            <div class="professor-section">
+                <div class="professor-header">
+                    <h3>Profesor a cargo</h3>
+                    <span class="total-badge">${materia.profesores.length}<br>Total</span>
+                </div>
+                ${profesoresHTML}
+            </div>
+        `;
+    }
+
+    function logout() {
+        // Eliminar los datos del usuario del almacenamiento local
+        localStorage.removeItem('usuarioActual');
+        window.location.href = 'login.html';
+    }
+
+    function toggleProfileMenu() {
+        // Obtener el elemento del menú desplegable
+        const profileMenu = document.getElementById('profileMenu');
+        profileMenu.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function(event) {
+        const profileBtn = document.querySelector('.profile-btn');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+            profileMenu.classList.remove('active');
+        }
+    });
+
+    // Redirige al estudiante de vuelta a la interfaz principal con el calendario
+    function volverCalendario() {
+        window.location.href = 'Interfazestudi.html';
+    }
+</script>
+</body>
+</html>

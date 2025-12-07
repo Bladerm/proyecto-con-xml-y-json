@@ -1,0 +1,1019 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuración del body con Grid Layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5; /* Fondo gris claro para toda la página */
+    display: grid; /* Usa CSS Grid para layout principal */
+    grid-template-areas:
+        "header" /* Área del encabezado en la parte superior */
+        "main"; /* Área del contenido principal debajo */
+    grid-template-columns: 1fr; /* Una columna que ocupa todo el ancho */
+    grid-template-rows: 60px 1fr; /* Header de 60px, contenido flexible */
+    min-height: 100vh; /* Ocupa al menos toda la altura de la ventana */
+}
+
+/* Encabezado */
+.header {
+    grid-area: header; /* Se posiciona en el área 'header' del grid */
+    background: white;
+    display: flex; /* Flexbox para alinear elementos horizontalmente */
+    align-items: center; /* Centra verticalmente los elementos */
+    justify-content: space-between; /* Espacio entre logo, centro y iconos */
+    padding: 0 20px; /* Espacio interno de 20px en todos los lados */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra sutiles debajo */
+    position: relative; /* Permite posicionamiento absoluto de elementos internos */
+    z-index: 100; /* Asegura que esté sobre otros elementos */
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.logo img {
+    height: 68px;  /* el nuemro puede cambair para hacerlo más grande o pequeño */
+    width: auto;    /* Mantiene las proporciones */
+}
+
+/* Contenedor de iconos (notificaciones y perfil) */
+.header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Estilo base para botones de iconos */
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 20px; /* Para definir el tamaño del texto */
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%; /* Hace el fondo circular */
+    transition: background 0.3s; /* Animación suave al hover */
+    position: relative;
+}
+
+.icon-btn:hover {
+    background: #f0f0f0; /* Fondo gris claro al pasar el mouse */
+}
+
+/* SVG del botón de perfil */
+.profile-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Menú desplegable */
+.profile-menu {
+    position: absolute; /* Se posiciona de forma absoluta respecto al header */
+    top: 60px;
+    right: 20px; /* Alineado a la derecha */
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15); /* Sombra pronunciada */
+    padding: 15px;
+    min-width: 200px;
+    display: none;
+}
+
+/* Muestra el menú cuando tiene la clase 'active' */
+.profile-menu.active {
+    display: block;
+}
+
+/* Información del usuario en el menú */
+.profile-info {
+    display: flex;
+    flex-direction: column; /* Email arriba, rol abajo */
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+/* Email del usuario (negrita) */
+.profile-info strong {
+    font-size: 14px;
+    color: #333;
+}
+
+/* Rol del usuario (normal) */
+.profile-info span {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Línea separadora en el menú */
+.profile-menu hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 10px 0;
+}
+
+/* Botón de cerrar sesión */
+.profile-menu button {
+    width: 100%;
+    padding: 10px;
+    background: #e74c3c; /* Rojo para acción de salida */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+/* Hover del botón cerrar sesión */
+.profile-menu button:hover {
+    background: #c0392b; /* Rojo más oscuro */
+}
+
+
+/* Main Content */
+.main-content {
+    grid-area: main; /* Se posiciona en el área 'main' del grid */
+    padding: 30px;
+    overflow-y: auto; /* Permite scroll vertical si el contenido es largo */
+    max-width: 1200px;  /* Ancho máximo */
+    margin: 0 auto;     /* Centra horizontalmente */
+    width: 100%;
+}
+
+/* Sección de Alertas */
+.alerts-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;     /* Ancho máximo de las alertas */
+    margin-left: auto;     /* Centra en forma horizontal */
+    margin-right: auto;    /* Centra en forma vertical */
+    margin-bottom: 25px;
+}
+
+.alerts-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.alerts-container {
+    display: flex;
+    flex-direction: column; /* Una alerta debajo de otra */
+    gap: 15px;
+}
+
+/* Estilo base para cada alerta */
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre ícono y texto */
+    font-size: 14px;
+}
+
+/* Ícono de la alerta */
+.alert-icon {
+    font-size: 24px;
+}
+
+/* Alerta de peligro (roja) */
+.alert-danger {
+    background: #ffe5e5;
+    color: #c33;
+    border-left: 4px solid #e74c3c;
+}
+
+/* Alerta informativa (azul) */
+.alert-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-left: 4px solid #2196f3;
+}
+
+/* Párrafo dentro de alerta */
+.alert p {
+    margin: 0;
+    flex: 1; /* Ocupa el espacio disponible */
+}
+
+/* Sección de Acciones Rápidas */
+.quick-actions-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;     /* Ancho máximo */
+    margin-left: auto;     /* Centrar a la izquierda */
+    margin-right: auto;    /* Centra a la derecha */
+    margin-bottom: 25px;
+}
+
+/* Título de acciones rápidas */
+.quick-actions-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de botones de acción */
+.actions-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* Los botones se envuelven en múltiples líneas si es necesario */
+    justify-content: center;  /* Centra los botones */
+}
+
+/* Estilo base para botones de acción */
+.action-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s; /* Transición suave para todos los cambios */
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre ícono y texto */
+}
+
+/* Botón de acción primaria */
+.action-primary {
+    background: #a8b7ff; /* Azul/morado claro */
+    color: #333;
+}
+
+/* Hover en botón primario */
+.action-primary:hover {
+    background: #8fa3ff; /* Azul/morado más oscuro */
+    transform: translateY(-2px); /* Se eleva ligeramente */
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); /* Sombra más pronunciada */
+}
+
+/* Sección de Estadísticas */
+.stats-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Título de estadísticas */
+.stats-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Crea una cuadrícula que se adapta automáticamente al tamaño de la pantalla */
+.stats-grid {
+    display: grid; /* Activa el sistema de la cuadricula */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Crea las columnas con un minimo de 200px */
+    gap: 20px;
+}
+
+/* Tarjeta individual de estadística */
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    transition: transform 0.3s;
+}
+
+/* tiene efecto hover en la tarjeta de estadistca y hace que se eleve al pasar el mouse encima */
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Ícono de la estadística */
+.stat-icon {
+    font-size: 36px;
+    opacity: 0.9;
+}
+
+.stat-info h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+/* Descripción de la estadística */
+.stat-info p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Responsive (esto es para los telefonos)
+@media (max-width: 768px) {
+    body {
+        grid-template-areas:
+            "header"
+            "main";
+        grid-template-columns: 1fr;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 60px;
+        height: calc(100vh - 60px);
+        transition: left 0.3s;
+        z-index: 50;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .actions-container {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+} */
+
+
+/* ============================================
+   ESTILOS PARA CALENDARIO/HORARIO ESTUDIANTE
+   ============================================ */
+
+.calendar-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 1400px; /* Más ancho para acomodar tabla */  
+    margin: 0 auto;
+}
+
+/* Título del calendario */
+.calendar-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Contenedor con scroll horizontal si es necesario */
+.calendar-container {
+    overflow-x: auto;
+}
+
+/* Tabla de horario */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse; /* Une los bordes de las celdas */
+    background: white;
+    font-size: 14px;
+}
+
+/* Encabezado de la tabla (días de la semana) */
+.schedule-table thead {
+    background: #f8f9fa;
+}
+
+/* Celdas del encabezado */
+.schedule-table th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #dee2e6;
+    color: #333;
+}
+
+/* Todas las celdas de la tabla */
+.schedule-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    min-height: 50px; /* Altura minima */
+}
+
+/* Celda de hora (primera columna) */
+.time-cell {
+    background: #f8f9fa;
+    font-weight: 500;
+    color: #555;
+    white-space: nowrap; /* No permite que el texto se divida */
+} 
+
+/* Celda con clase asignada */
+.class-cell {
+    background: white;
+    cursor: pointer; /* Indica que es clickeable */
+    transition: all 0.3s;
+    color: #333;
+}
+
+/* Efecto hover en celda de clase */
+.class-cell:hover {
+    background: #667eea; /* Cambia a morado */
+    color: white;
+    transform: scale(1.02); /* Se agranda ligeramente */
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3); /* Sombra morada */
+}
+
+/* Celda vacía (sin clase) */
+.empty-cell {
+    background: #fafafa;
+}
+
+/* Responsive para tabla (tambien para movil)
+@media (max-width: 768px) {
+    .schedule-table {
+        font-size: 12px;
+    }
+    
+    .schedule-table th,
+    .schedule-table td {
+        padding: 8px 4px;
+    }
+} */
+
+/* ============================================
+   ESTILOS ADICIONALES PARA DOCENTE
+   ============================================ */
+
+/* Mejora para las celdas con texto pequeño (horario docente) */
+.class-cell small {
+    display: block;
+    margin-top: 4px;
+    opacity: 0.8;
+    font-size: 11px;
+    line-height: 1.3; /* Altura de linea */
+}
+
+/* Texto en negrita dentro de celdas */
+.class-cell strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Ajustar padding de celdas para más contenido */
+.schedule-table td.class-cell {
+    padding: 12px 8px;
+    vertical-align: middle; /* Centra verticalmente el contenido */
+}
+
+/* Sección de botones de horario (solo docente) */
+.schedule-actions-section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+    text-align: center;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Título de acciones de horario */
+.schedule-actions-section h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de botones de acción de horario */
+.schedule-actions-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que los botones se envuelvan */
+} 
+
+/* Botones de acción de horario */
+.schedule-action-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #9e9e9e;
+    color: white;
+}
+
+/* Hover en botones de acción de horario */
+.schedule-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Botón de rechazar (gris) */
+.btn-reject {
+    background: #9e9e9e;
+}
+
+/* Hover en botón rechazar */
+.btn-reject:hover {
+    background: #757575;
+}
+
+/* ============================================
+   ESTILO ADICIONALES PARA CREAR HORARIO
+   ============================================ */
+.form-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 150px;
+}
+
+/* ============================================
+   ESTILOS PARA GENERAR REPORTES
+   ============================================ */
+
+.report-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 600px; /* Ancho máximo más pequeño */
+    margin: 0 auto;
+}
+
+/* Título de la sección de reportes */
+.report-section h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+/* Formulario de reportes */
+.report-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Espacio entre secciones */
+}
+
+/* Secciones de filtros y formato */
+.filter-section,
+.format-section {
+    margin-top: 10px;
+}
+
+/* Subtítulos de secciones */
+.filter-section h3,
+.format-section h3 {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+/* Entrada del formulario (select, date, text) */
+.form-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    transition: all 0.3s;
+}
+
+/* Aplica estilos cuando un elemento está seleccionado/activo (al hacer clic o con Tab). */
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Grupo de radio buttons */
+.radio-group {
+    display: flex;
+    gap: 30px;
+}
+
+/* Etiqueta de cada radio button */
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+}
+
+/* Dimensiones de los botones (los botones circulares) */
+.radio-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Texto del radio button */
+.radio-label span {
+    user-select: none;
+}
+
+/* Grupo de botones (Cancelar, Generar) */
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Botones primario y secundario */
+.btn-primary,
+.btn-secondary {
+    padding: 12px 40px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* Estilo del botón primario */
+.btn-primary {
+    background: white;
+    color: #333;
+    border: 2px solid #d0d0d0;
+}
+
+/* Hover en botón primario */
+.btn-primary:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo del botón secundario */
+.btn-secondary {
+    background: white;
+    color: #333;
+    border: 2px solid #d0d0d0;
+}
+
+/* Hover en botón secundario */
+.btn-secondary:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   ESTILOS PARA INFORMACIÓN DE MATERIA
+   ============================================ */
+
+/* Crea una tarjeta/sección blanca centrada con estilos modernos. */  
+.subject-info-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Título de la materia */
+.subject-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    font-weight: 600;
+}
+
+/* Tarjeta de información general */
+.info-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Fila de información (label + value) */
+.info-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 15px;
+}
+
+/* Última fila sin borde inferior */
+.info-row:last-child {
+    border-bottom: none;
+}
+
+/* Etiqueta de información (Aulas:, Horario:, etc.) */
+.info-label {
+    font-weight: 600;
+    color: #333;
+    min-width: 100px;
+}
+
+/* Valor de información */
+.info-value {
+    flex: 1;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Botón "Ver calendario" */
+.btn-calendar {
+    padding: 8px 20px;
+    background: #d0d0d0;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap; /* No permite que el texto se divida */
+}
+
+/* Botón flotante de "Ver calendario" */
+.btn-calendar:hover {
+    background: #b8b8b8;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Seccion de profesores */
+.professor-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* encabezado con elementos alineados */
+.professor-header {
+    display: flex;
+    justify-content: space-between; /* Separa elementos al máximo (izquierda y derecha) */
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Título de la sección */
+.professor-header h3 {
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Crea una etiqueta pequeña (es usada para mostrar cuantos estudiante tiene la materia) */
+.total-badge {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Tarjeta de profesor/estudiante */
+.professor-card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Nombre del profesor/estudiante */
+.professor-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Contactos (emails) */
+.professor-contacts {
+    font-size: 13px;
+    color: #667eea;
+}
+
+/* Link de contacto */
+.contact-link {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+/* Hover en link de contacto */
+.contact-link:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Separador entre emails */
+.separator {
+    margin: 0 5px;
+    color: #333;
+}
+
+/* ==================================================
+   Estilo para informar problema y rechazaar horario
+   ================================================== */
+
+/* Texto de tarea grande para problemas/motivos */
+.problema-textarea {
+    width: 100%;
+    min-height: 200px; /* Altura mínima */
+    padding: 15px;
+    border: 2px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    resize: vertical; /* Permite redimensionar verticalmente */
+    background: white;
+    transition: all 0.3s;
+}
+
+/* Enfoque en el texto de tarea */
+.problema-textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Botón de enviar */
+.btn-enviar {
+    padding: 12px 40px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #d0d0d0;
+    color: #333;
+}
+
+/* Hover en botón enviar */
+.btn-enviar:hover {
+    background: #b8b8b8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   ESTILOS PARA CONFIRMACIÓN DE HORARIO
+   ============================================ */
+
+/* Crea una tarjeta de confirmación centrada */
+.confirmation-section {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+/* Tarjeta de confirmación */
+.confirmation-card {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+/* Texto de confirmación */
+.confirmation-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Botones de confirmación (SÍ/NO) */
+.confirmation-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Botones confirmar y cancelar */
+.btn-confirm,
+.btn-cancel {
+    padding: 12px 50px;
+    background: #d0d0d0;
+    color: #333;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 120px;
+}
+
+/* Hover de botones confirmar y cancelar */
+.btn-confirm:hover,
+.btn-cancel:hover {
+    background: #b8b8b8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.xml-controls {
+    background: #f0f8ff;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    border: 2px solid #4682b4;
+}
+
+.xml-controls h3 {
+    margin-top: 0;
+    color: #2c5aa0;
+}
+
+.xml-controls button {
+    margin: 5px;
+    padding: 10px 20px;
+    background: #4682b4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.xml-controls button:hover {
+    background: #2c5aa0;
+}
+
+.status-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    display: none;
+    font-weight: bold;
+}
+
+.status-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.estadisticas {
+    background: white;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+@media print {
+    .xml-controls,
+    .header,
+    .form-container,
+    .form-right,
+    .create-schedule-section h2 {
+        display: none !important;
+    }
+    
+    .calendar-section {
+        margin: 0;
+        padding: 20px;
+    }
+    
+    .schedule-table {
+        page-break-inside: avoid;
+    }
+}
